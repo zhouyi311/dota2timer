@@ -1,0 +1,138 @@
+/* ==========================================================================
+   TOKENS — Neo-brutalism. See docs/design-system.md.
+   The only place raw values live. Components use semantic tokens only.
+   ========================================================================== */
+
+:root {
+    /* --- Palette: raw values. Components never use these directly. ---------- */
+    --c-black:    #000000;
+    --c-white:    #FFFFFF;
+    --c-paper:    #F2F2EC;
+    --c-grey-300: #C4C4C4;
+    --c-grey-700: #4A4A4A;
+    --c-grey-900: #222222;
+    --c-yellow:   #FFD23F;
+
+    --c-night-950: #101010;
+    --c-night-900: #141414;
+    --c-night-800: #1E1E1E;
+    --c-night-700: #2E2E2E;
+    --c-bone-100:  #E6E6E0;
+    --c-bone-300:  #B0B0A8;
+
+    /* --- Semantic: the only colours components may use ----------------------
+       light-dark(light value, dark value). Which one applies is decided by
+       color-scheme on :root (see the bottom of this file). */
+    /* Surfaces */
+    --bg:              light-dark(var(--c-paper),    var(--c-night-900)); /* page, under the dither */
+    --surface:         light-dark(var(--c-white),    var(--c-night-800)); /* window body, cards, inputs */
+    --surface-sunken:  light-dark(#ECECE4,           var(--c-night-950)); /* code, quote, table stripes */
+    --chrome:          light-dark(var(--c-grey-300), var(--c-night-700)); /* title bars, top bar, footer */
+
+    /* Text */
+    --text:            light-dark(var(--c-grey-900), var(--c-bone-100)); /* body */
+    --text-strong:     light-dark(var(--c-black),    var(--c-white));    /* headings, labels, UI text */
+    --text-muted:      light-dark(var(--c-grey-700), var(--c-bone-300)); /* meta, hints */
+
+    /* Lines and shadow: borders turn light, hard shadows turn yellow in dark */
+    --border-color:    light-dark(var(--c-black),    var(--c-bone-100));
+    --shadow-color:    light-dark(var(--c-black),    var(--c-yellow));
+
+    /* Accent: the one yellow. Text on it is always --accent-text. */
+    --accent:          var(--c-yellow);
+    --accent-text:     var(--c-black);
+
+    /* Inverse: a block that flips against the page (section number) */
+    --inverse-bg:      light-dark(var(--c-black),    var(--c-paper));
+    --inverse-text:    light-dark(var(--c-white),    var(--c-black));
+
+    /* Interaction */
+    --link-hover-bg:   var(--accent);
+    --link-hover-text: var(--accent-text);
+    --focus:           light-dark(var(--c-black),    var(--c-yellow));
+    --selection-bg:    var(--accent);
+    --selection-text:  var(--accent-text);
+    --overlay:         light-dark(rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.7));
+
+    /* Decoration: alpha is part of the colour, light-dark() takes colours only */
+    --dither:          light-dark(rgb(0 0 0 / 0.07),       rgb(255 255 255 / 0.05));
+    --stripe:          light-dark(rgb(0 0 0 / 0.06),       rgb(255 255 255 / 0.06));
+
+    /* Form states */
+    --disabled-bg:     light-dark(#E4E4DC, #2A2A2A);
+    --disabled-text:   light-dark(#6B6B6B, #7A7A72);
+
+    /* Status: a tint for the background, a solid for stripes, icons, error text */
+    --info-bg:         light-dark(#D6E8FF, #1B2B44);
+    --info-solid:      light-dark(#1B55AB, #6AA6FF);
+    --success-bg:      light-dark(#D4F2D9, #1B3324);
+    --success-solid:   light-dark(#1A6F2E, #5FD07A);
+    --warning-bg:      light-dark(#FFE0B8, #3D2A12);
+    --warning-solid:   light-dark(#9C4D00, #FFA94D);
+    --danger-bg:       light-dark(#FFD6D6, #3F1B1B);
+    --danger-solid:    light-dark(#B31B1B, #FF6B6B);
+
+    /* --- Typography -------------------------------------------------------- */
+    --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-body:    'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono:    'Space Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+    --text-xs:   0.8125rem;  /* 13px  meta, tags, window titles */
+    --text-sm:   0.9375rem;  /* 15px  descriptions, buttons */
+    --text-base: 1.0625rem;  /* 17px  body */
+    --text-lg:   1.25rem;    /* 20px  tool names */
+    --text-xl:   1.625rem;   /* 26px  section titles */
+    --text-2xl:  2.25rem;    /* 36px  page title */
+    --text-3xl:  3.5rem;     /* 56px  hero brand */
+
+    --leading-tight: 1.1;
+    --leading-body:  1.55;
+
+    --weight-regular: 400;
+    --weight-medium:  500;
+    --weight-bold:    700;
+
+    /* --- Space (4px base) -------------------------------------------------- */
+    --space-1: 0.25rem;  /*  4px */
+    --space-2: 0.5rem;   /*  8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-5: 1.5rem;   /* 24px */
+    --space-6: 2rem;     /* 32px */
+    --space-7: 3rem;     /* 48px */
+    --space-8: 4rem;     /* 64px */
+
+    /* --- Border and shadow: hard, never blurred ---------------------------- */
+    --border:      2px solid var(--border-color);
+    --shadow:      4px 4px 0 var(--shadow-color);
+    --shadow-sm:   3px 3px 0 var(--shadow-color);  /* notices, small blocks */
+    --shadow-lg:   6px 6px 0 var(--shadow-color);  /* hover lift */
+    --shadow-none: 0 0 0 var(--shadow-color);      /* pressed */
+    --radius: 0;
+
+    /* --- Layout ------------------------------------------------------------ */
+    --width-page: 1040px;
+    --measure-prose: 68ch;
+
+    /* --- Motion: short, mechanical ---------------------------------------- */
+    --duration: 120ms;
+    --ease: steps(2, end);
+}
+
+/* ==========================================================================
+   THEME — one switch: color-scheme on :root picks the light or dark half of
+   every light-dark() above. No theme set means "follow the system".
+   Set by a small script in <head> from the cookie "theme" ("light" | "dark").
+   ========================================================================== */
+
+:root {
+    color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}

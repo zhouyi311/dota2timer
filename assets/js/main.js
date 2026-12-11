@@ -335,6 +335,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (currentPhase === 'pre-game') {
             preGameBtn.classList.add('active');
             mainGameBtn.classList.remove('active');
+            preGameBtn.setAttribute('aria-pressed', 'true');
+            mainGameBtn.setAttribute('aria-pressed', 'false');
             
             // Only reset to 1:30 if timer is not running. If running, it's counting down.
             if (!isRunning) {
@@ -349,6 +351,8 @@ document.addEventListener('DOMContentLoaded', () => {
         } else { // 'main-game'
             mainGameBtn.classList.add('active');
             preGameBtn.classList.remove('active');
+            mainGameBtn.setAttribute('aria-pressed', 'true');
+            preGameBtn.setAttribute('aria-pressed', 'false');
             currentMinutesInput.value = "00";
             currentSecondsInput.value = "00";
         }
@@ -443,7 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 lead.disabled = !isEnabled;
                 voice.disabled = !isEnabled;
                 // Visually grey out the row label if disabled
-                master.closest('.row').style.opacity = isEnabled ? '1' : '0.6';
+                master.closest('.event-row').style.opacity = isEnabled ? '1' : '0.6';
             };
             master.addEventListener('change', () => {
                 updateRowState();
